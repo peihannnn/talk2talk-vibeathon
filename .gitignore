@@ -11,5 +11,5 @@ data/talk2talk_demo.mp4
 data/talk2talk_demo_v2.mp4
 *.log
 # Private handoff notes (account links, names)
-tasks/todo.md
+tasks/
 __pycache__/

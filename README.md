@@ -1,23 +1,37 @@
-# talk2talk (Bluehost AI Builder Tour Vibeathon, Dec 3 2026)
+# talk2talk
 
-Live: https://app-9261f.fef3b.app.bluehost.ai/
+Finds Steam games whose players are asking, in their own language, for a translation that doesn't exist yet.
 
-Project page: https://peihannnn.github.io/talk2talk-vibeathon/
+**[Project page and demo video](https://peihannnn.github.io/talk2talk-vibeathon/)**
 
-Large raw data (Steam review dumps, tagged batches, import files) is not in the repo; rebuild it with `tools/collect.py` and `tools/build_seed.py`. `tasks/todo.md` is a local-only handoff file.
+Built by Brooke Jiang and David White Wolf at the Bluehost AI Builder Tour Vibeathon, December 2026. Brooke came up with the idea and wrote the requirements.
+
+## What it found
+
+267 games scanned in 12 languages, giving 1,966 language leads and 1,876 translated player quotes.
+
+## How it works
+
+1. **Collect:** Python scripts gather public Steam reviews, favoring the most helpful of the last year.
+2. **Tag:** AI agents mark whether each candidate review asks for a language or complains about a translation, and translate it into English.
+3. **Score:** leads are ranked with plain counts, never an AI score.
+4. **Act:** the app shows the evidence and an outreach draft for a translator to send. It also has play-money prediction markets, a language coach and open language packs.
+
+The app was made in Bluehost's AI Builder. The data pipeline runs separately, in Python. [How it was built](talk2talk-workflow.md) covers each step.
+
+## Limits
+
+- Native speakers have not yet checked the AI tags.
+- The language coach and help assistant are rule-based, not live AI.
+- Commercial use of Steam data would need a legal check.
+
+## In this repo
 
 | Path | What it is |
 | --- | --- |
-| `tasks/todo.md` | Handoff: links, state, known issues, to-dos, pitch material |
-| `tasks/lessons.md` | Lessons learned (builder limits, data, agents) |
-| `talk2talk-workflow.md` | How the app was built, step by step (also a public Google Doc) |
-| `tools/collect.py` | Steam collector -> `data/raw.jsonl` |
-| `tools/build_seed.py` | Tag batches, lead scoring, draft jobs, import file |
-| `data/tag/INSTRUCTIONS.md` | Rules the tagging agents follow |
-| `data/tag/in`, `data/tag/out` | Review batches and their AI tags (95 batches) |
-| `data/draft/in`, `data/draft/out` | Outreach draft jobs and AI drafts |
-| `data/phrases.json` | 96 phrasebook entries (verbatim from reviews) |
-| `data/seed.json`, `data/seed_parts/` | Last import file and its < 600 KB upload parts |
-| `data/raw_frozen.jsonl` | The 267-game snapshot that is live |
-| `data/talk2talk_demo_v3.mp4` | Current demo video (v1, v2 kept for reference) |
-| `smoke_test.py` | Old Talent Radar test script (not used by talk2talk) |
+| `tools/collect.py` | Collects Steam reviews |
+| `tools/build_seed.py` | Scores leads and builds the import file |
+| `data/phrases.json` | Phrasebook taken from player reviews |
+| `talk2talk-workflow.md` | Build notes |
+
+The raw review dumps are too large to include. `tools/collect.py` collects a fresh set.
