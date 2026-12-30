@@ -4,7 +4,7 @@ Finds Steam games whose players are asking, in their own language, for a transla
 
 **[Project page and demo video](https://peihannnn.github.io/talk2talk-vibeathon/)**
 
-Built by Brooke Jiang and David White Wolf at the Bluehost AI Builder Tour Vibeathon, December 2026. Brooke came up with the idea and wrote the requirements.
+Built by Brooke Jiang and David White Wolf at the Bluehost AI Builder Tour Vibeathon, December 2026. Brooke came up with the idea and wrote the [requirements](docs/requirements.md).
 
 ## What it found
 
